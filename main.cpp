@@ -5,36 +5,38 @@
 using namespace std;
 
 void showmenu()
+
 {
     cout << endl;
     cout << "Handmade Accessories Manager" << endl;
-    cout << "1- Add accessory" << endl;
-    cout << "2- Remove accessory" << endl;
-    cout << "3- Show all accessories" << endl;
-    cout << "4- Search accessory" << endl;
-    cout << "5- Count accessories" << endl;
-    cout << "6- Delete all" << endl;
-    cout << "7- Add accessory at first" << endl;
-    cout << "8- Add accessory after" << endl;
-    cout << "9- Add accessory before" << endl;
-    cout << "10- Delete first accessory" << endl;
-    cout << "11- Delete last accessory" << endl;
-    cout << "12- Update accessory info" << endl;
-    cout << "13- Show first accessory" << endl;
-    cout << "14- Show last accessory" << endl;
-    cout << "15- Go to first" << endl;
-    cout << "16- Go to next" << endl;
-    cout << "17- Go to end" << endl;
-    cout << "18- Delete by name" << endl;
-    cout << "19- Show by price range" << endl;
-    cout << "20- Calculate total price" << endl;
-    cout << "21- Show most expensive accessory" << endl;
-    cout << "22- Count accessories above price" << endl;
-    cout << "23- Exit" << endl;
+    cout << "0- Add accessory" << endl;
+    cout << "1- Remove accessory" << endl;
+    cout << "2- Show all accessories" << endl;
+    cout << "3- Search accessory" << endl;
+    cout << "4- Count accessories" << endl;
+    cout << "5- Delete all" << endl;
+    cout << "6- Add accessory at first" << endl;
+    cout << "7- Add accessory after" << endl;
+    cout << "8- Add accessory before" << endl;
+    cout << "9- Delete first accessory" << endl;
+    cout << "10- Delete last accessory" << endl;
+    cout << "11- Update accessory info" << endl;
+    cout << "12- Show first accessory" << endl;
+    cout << "13- Show last accessory" << endl;
+    cout << "14- Go to first" << endl;
+    cout << "15- Go to next" << endl;
+    cout << "16- Go to end" << endl;
+    cout << "17- Delete by name" << endl;
+    cout << "18- Show by price range" << endl;
+    cout << "19- Calculate total price" << endl;
+    cout << "20- Show most expensive accessory" << endl;
+    cout << "21- Count accessories above price" << endl;
+    cout << "22- Exit" << endl;
     cout << "Enter: ";
 }
 
 int main()
+
 {
     List<int, string> items;
     int x, p, num, id_search;
@@ -52,7 +54,7 @@ int main()
 
         switch (x)
         {
-        case 1:
+        case 0:
         {
             cout << "Accessory name: ";
             getline(cin, name);
@@ -65,7 +67,7 @@ int main()
             id++;
             break;
         }
-        case 2:
+        case 1:
         {
             if (items.listIsEmpty())
                 cout << "No accessories!" << endl;
@@ -84,7 +86,7 @@ int main()
             }
             break;
         }
-        case 3:
+        case 2:
         {
             if (items.listIsEmpty())
                 cout << "Empty" << endl;
@@ -92,7 +94,7 @@ int main()
                 items.traverse();
             break;
         }
-        case 4:
+        case 3:
         {
             cout << "Id? ";
             cin >> num;
@@ -107,19 +109,19 @@ int main()
                 cout << "Not found" << endl;
             break;
         }
-        case 5:
+        case 4:
         {
             cout << "You have " << items.listSize() << " accessories" << endl;
             break;
         }
-        case 6:
+        case 5:
         {
             items.makeListEmpty();
             id = 1;
             cout << "All deleted" << endl;
             break;
         }
-        case 7:
+        case 6:
         {
             cout << "Accessory name: ";
             getline(cin, name);
@@ -132,7 +134,7 @@ int main()
             id++;
             break;
         }
-        case 8:
+        case 7:
         {
             if (items.listIsEmpty())
                 cout << "List empty!" << endl;
@@ -159,7 +161,7 @@ int main()
             }
             break;
         }
-        case 9:
+        case 8:
         {
             if (items.listIsEmpty())
                 cout << "List empty!" << endl;
@@ -186,7 +188,7 @@ int main()
             }
             break;
         }
-        case 10:
+        case 9:
         {
             if (items.listIsEmpty())
                 cout << "No items to delete" << endl;
@@ -197,7 +199,7 @@ int main()
             }
             break;
         }
-        case 11:
+        case 10:
         {
             if (items.listIsEmpty())
                 cout << "No items to delete" << endl;
@@ -208,7 +210,7 @@ int main()
             }
             break;
         }
-        case 12:
+        case 11:
         {
             cout << "Which id? ";
             cin >> num;
@@ -229,7 +231,7 @@ int main()
                 cout << "Not found" << endl;
             break;
         }
-        case 13:
+        case 12:
         {
             if (items.listIsEmpty())
                 cout << "Empty!" << endl;
@@ -244,7 +246,7 @@ int main()
             }
             break;
         }
-        case 14:
+        case 13:
         {
             if (items.listIsEmpty())
                 cout << "Empty!" << endl;
@@ -259,13 +261,13 @@ int main()
             }
             break;
         }
-        case 15:
+        case 14:
         {
             items.toFirst();
             cout << "Moved to first" << endl;
             break;
         }
-        case 16:
+        case 15:
         {
             if (items.atEnd())
                 cout << "Already at end" << endl;
@@ -276,13 +278,13 @@ int main()
             }
             break;
         }
-        case 17:
+        case 16:
         {
             items.toEnd();
             cout << "Moved to end" << endl;
             break;
         }
-        case 18:
+        case 17:
         {
             cout << "Accessory name? ";
             getline(cin, name);
@@ -294,7 +296,7 @@ int main()
 
             break;
         }
-        case 19:
+        case 18:
         {
             int minPrice, maxPrice;
             cout << "Min price? ";
@@ -305,17 +307,17 @@ int main()
             items.traverseByRange(minPrice, maxPrice);
             break;
         }
-        case 20:
+        case 19:
         {
             cout << "Total price: " << items.calculateTotalPrice() << endl;
             break;
         }
-        case 21:
+        case 20:
         {
             cout << "Most expensive: " << items.getMostExpensiveAccessory() << endl;
             break;
         }
-        case 22:
+        case 21:
         {
             cout << "Enter price: ";
             cin >> price;
@@ -324,7 +326,7 @@ int main()
                  << items.countAccessorysAbovePrice(price) << endl;
             break;
         }
-        case 23:
+        case 22:
             cout << "bye" << endl;
             exitFlag = true;
             break;

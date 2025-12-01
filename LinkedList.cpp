@@ -303,7 +303,7 @@ void List<keyType, dataType>::traverseByRange(keyType minKey, keyType maxKey)
     NodePointer p = head;
     while (p != nullptr)
     {
-        // extract price from string "name - price"
+       
         string s = p->data;
         int pos = s.find_last_of('-');
         int price = stoi(s.substr(pos + 1));
@@ -349,7 +349,18 @@ void List<keyType, dataType>::traverse()
 template <class keyType, class dataType>
 void List<keyType, dataType>::traverseReverse()
 {
-    // optional
+     NodePointer q;
+    int size = listSize();
+    if (size == 0)
+        return;
+    
+    for (int i = size - 1; i >= 0; i--)
+    {
+        q = head;
+        for (int j = 0; j < i; j++)
+            q = q->next;
+        cout << "[" << q->key << "] " << q->data << endl;
+    }
 }
 
 template <class keyType, class dataType>
